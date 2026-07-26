@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'" />
+    <title>XStar Desktop</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <p class="eyebrow">XSTAR DESKTOP</p>
+        <h1>学习平台桌面客户端</h1>
+        <p class="summary">通过 CPU-web OAuth2 安全登录，登录后进入学习平台。</p>
+      </header>
+      <section id="loading" class="card">正在检查登录状态…</section>
+      <section id="login" class="card" hidden>
+        <h2>请先登录</h2>
+        <p>使用默认浏览器完成 CPU-web OAuth2 登录，授权结果会安全返回应用。</p>
+        <button id="login-button" type="button">使用默认浏览器登录</button>
+      </section>
+      <section id="account" class="card" hidden>
+        <div class="account-heading">
+          <div>
+            <p class="eyebrow">SIGNED IN</p>
+            <h2 id="user-name">已登录</h2>
+          </div>
+          <span id="user-level"></span>
+        </div>
+        <dl>
+          <div><dt>用户标识</dt><dd id="user-id">—</dd></div>
+          <div><dt>AI 余额</dt><dd id="ai-balance">—</dd></div>
+          <div><dt>今日额度</dt><dd id="daily-usage">—</dd></div>
+        </dl>
+        <div class="actions">
+          <button id="open-learning" type="button">打开学习网站</button>
+          <button id="logout-button" type="button" class="secondary">退出登录</button>
+        </div>
+      </section>
+      <p id="status" role="status"></p>
+    </main>
+    <script src="./renderer.js"></script>
+  </body>
+</html>
